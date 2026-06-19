@@ -1,0 +1,95 @@
+<!DOCTYPE>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <style>
+        button{
+            color:white;
+            background:rgb(156, 14, 163);
+            border:none;
+            height:90px;
+            width:90px;
+            border-radius:90px;
+            cursor:pointer;
+            margin-right:10px;
+            font-family:arial;
+            font-size:50px;
+        }
+        .body{
+            font-family:arial;
+        }
+        .reset{
+            background:rgb(27, 126, 179);
+            border-radius:60px;
+            height:70px;
+            width:120px;
+            font-size:20px;
+        }
+        </style>
+    </head>
+        <body style="background:rgb(0,0,0) "  align="center" >
+            <h1 id="Title" style="color:white"> Rock Paper Scissors </h1>
+            <button onclick="
+               compare(0);
+               displayScore();
+            "> ✊</button>
+            <button onclick="compare(1);
+            displayScore();"> ✋</button>
+            <button onclick="compare(2);
+            displayScore();"> ✌️</button>
+            <h2 style="color:white" id="result"> </h2>
+            <p id="score" style="color:white"> </p>
+            <button onclick="resetScore()" class="reset">Reset Score</button>
+            <script>
+                const score=JSON.parse(localStorage.getItem("score")) ||{
+                win:0,
+                lose:0,
+                tie:0
+                };
+                displayScore();
+                let rock="✊";
+                let paper="✋";
+                let scissors="✌️";
+               function compare(userChoice){
+                let display=document.getElementById("result");
+                let compChoice=Math.floor(Math.random()*3);
+                if(userChoice===compChoice) {
+                    score.tie++;
+                    display.innerText="It's a tie";
+                }
+                else if((userChoice===0 && compChoice===2)) {
+                    score.win++;
+                    display.innerText=`you win . You choose ${rock} and computer choose ${scissors}`;
+                }
+                else if(userChoice===1 && compChoice===0) {
+                    score.win++;
+                    display.innerText=`you win . You choose ${paper} and computer choose ${rock}` ; 
+                }
+                else if(userChoice===2 && compChoice===1) {
+                    score.win++;
+                    display.innerText=`you win . You choose ${scissors} and computer choose ${paper}` ;
+                }
+                else {
+                    score.lose++;
+                    if(compChoice===0) display.innerText=`you lose. You choose ${scissors} and computer choose ${rock}`;
+                    else if(compChoice===1) display.innerText=`you lose. You choose ${rock} and computer choose ${paper}`;
+                    else display.innerText=`you lose. You choose ${paper} and computer choose ${scissors}`;
+                }
+                localStorage.setItem("score",JSON.stringify(score));
+               } 
+               function displayScore(){
+                document.getElementById("score").innerText=`Wins: ${score.win} Losses: ${score.lose} Ties: ${score.tie}`;
+               }
+               function resetScore(){
+                score.win=0;
+                score.lose=0;
+                score.tie=0;
+                displayScore();
+                localStorage.removeItem("score");
+               }
+
+            </script>
+        </body>
+    </html>
