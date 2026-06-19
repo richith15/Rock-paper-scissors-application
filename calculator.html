@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <style>
+        button{
+            color:black;
+            background:grey;
+            border-radius:60px;
+            height:60px;
+            width:60px;
+            color:white;
+            font-family:arial;
+            font-size:26px;
+            border:none;
+            margin-right:5px;
+            cursor:pointer;
+        }
+        .operation{
+            background:orange;
+        }
+        .clear{
+            border-radius:60px;
+            height:60px;
+            background:rgb(27, 126, 179);
+            width:70px;
+        }
+    </style>
+    <body style="background:black">
+        <h1 id="title" style="color:white"></h1>
+        <p id="p1">
+        <button onclick="
+          updateCalculation('1');
+        "> 1    </button>
+        <button onclick="
+          updateCalculation('2')
+        ">2    </button>
+        <button onclick="
+          updateCalculation('3')
+        ">3 </button>
+        <button onclick="
+        updateCalculation(' + ')
+        " class="operation">+    </button>
+        </p>
+
+
+        <p id="p2">
+        <button onclick="
+          updateCalculation('4');
+        "> 4    </button>
+        <button onclick="
+          updateCalculation('5')
+        ">5    </button>
+        <button onclick="
+          updateCalculation('6')
+        ">6 </button>
+        <button onclick="
+          updateCalculation(' - ')
+        " class="operation">-    </button>
+        </p>
+
+
+
+        <p id="p3">
+        <button onclick="
+          updateCalculation('7');
+        "> 7    </button>
+        <button onclick="
+          updateCalculation('8')
+        ">8    </button>
+        <button onclick="
+          updateCalculation('9')
+        ">9 </button>
+        <button onclick="
+        updateCalculation(' * ')
+        " class="operation">*    </button>
+        </p>
+
+
+
+        <p id="p4">
+        <button onclick="
+          updateCalculation('0');
+        "> 0    </button>
+        <button onclick="
+          updateCalculation('.');
+        ">.   </button>
+        <button onclick="
+          updateCalculation('=');
+        ">=</button>
+        <button onclick="
+        updateCalculation(' / ');
+        " class="operation">/  </button>
+        </p>
+
+
+        <p id="p5">
+        <button onclick="
+          updateCalculation('');
+        " class="clear">clear </button>
+
+
+        <script >
+            let ans=localStorage.getItem("calculation") || '';
+            let temp=0;
+            const display=document.getElementById("title");
+            displayCalculation(ans);
+            function updateCalculation(value){
+                if(value==='=' ){
+                    if(temp===1) { displayCalculation(ans); return ; }
+                    ans=eval(ans).toString();
+                    displayCalculation(ans);
+                    temp=1;
+                    saveCalculation();
+                    return;       
+                }
+                if(value===''){
+                    ans='';
+                    displayCalculation(ans);
+                    localStorage.removeItem("calculation");
+                    return;
+                }
+                if(temp===1){
+                  if(value===' + ' || value===' - ' || value===' * ' || value===' / '){
+                    ans+=value;
+                  }
+                  else
+                    ans = value;
+                  temp=0; 
+                }
+                else ans+=value;
+                displayCalculation(ans);
+                saveCalculation();
+            }
+            function displayCalculation(value){
+                display.innerText=value;
+            }
+
+            function saveCalculation(){
+              localStorage.setItem("calculation",ans);
+            }
+        </script>
+    </body>
+</html>
